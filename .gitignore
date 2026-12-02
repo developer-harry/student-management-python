@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+.mypy_cache/
+.vscode/
+*.py[cod]
+students.db
+static/uploads/*
+!static/uploads/.gitkeep

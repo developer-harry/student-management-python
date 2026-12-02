@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Students | Student Management{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow mb-1">MANAGEMENT</p>
+        <h1 class="page-title">Students</h1>
+    </div>
+    <a href="{{ url_for('bootstrap_add') }}" class="btn btn-primary">
+        Add student
+    </a>
+</div>
+
+<section class="content-card">
+    <form method="GET" action="{{ url_for('bootstrap_students') }}">
+        <div class="input-group search-bar">
+            <input
+                type="search"
+                name="search"
+                class="form-control"
+                placeholder="Search students by name..."
+                value="{{ search }}"
+                aria-label="Search students by name"
+            />
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="{{ url_for('bootstrap_students') }}" class="btn btn-outline-secondary">
+                Reset
+            </a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle student-table mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Age</th>
+                    <th scope="col" class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td class="text-secondary">{{ student.id }}</td>
+                    <td class="fw-medium">{{ student.name }}</td>
+                    <td>{{ student.age }}</td>
+                    <td class="text-end text-nowrap">
+                        <a
+                            href="{{ url_for('bootstrap_edit', student_id=student.id) }}"
+                            class="btn btn-sm btn-outline-primary"
+                        >
+                            Edit
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteModal{{ student.id }}"
+                        >
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        {% if search %}
+                        No students match "{{ search }}".
+                        {% else %}
+                        No students yet. Add a student to get started.
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% for student in students %}
+<div
+    class="modal fade"
+    id="deleteModal{{ student.id }}"
+    tabindex="-1"
+    aria-labelledby="deleteModalLabel{{ student.id }}"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="deleteModalLabel{{ student.id }}">
+                    Delete student?
+                </h2>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete {{ student.name }}?
+            </div>
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Cancel
+                </button>
+                <form
+                    method="POST"
+                    action="{{ url_for('bootstrap_delete', student_id=student.id) }}"
+                >
+                    <button type="submit" class="btn btn-danger">
+                        Delete student
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% if total_pages > 1 %}
+<nav class="mt-4" aria-label="Student list pages">
+    <ul class="pagination justify-content-center">
+        {% if page > 1 %}
+        <li class="page-item">
+            <a
+                class="page-link"
+                href="{{ url_for('bootstrap_students', search=search, page=page - 1) }}"
+            >
+                Previous
+            </a>
+        </li>
+        {% endif %}
+        {% for p in range(1, total_pages + 1) %}
+        <li class="page-item {% if p == page %}active{% endif %}">
+            <a
+                class="page-link"
+                href="{{ url_for('bootstrap_students', search=search, page=p) }}"
+                {% if p == page %}aria-current="page"{% endif %}
+            >
+                {{ p }}
+            </a>
+        </li>
+        {% endfor %}
+        {% if page < total_pages %}
+        <li class="page-item">
+            <a
+                class="page-link"
+                href="{{ url_for('bootstrap_students', search=search, page=page + 1) }}"
+            >
+                Next
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

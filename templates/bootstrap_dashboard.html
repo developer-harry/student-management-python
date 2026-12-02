@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student Management{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow mb-1">OVERVIEW</p>
+        <h1 class="page-title">Dashboard</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <div class="card stat-card stat-primary h-100">
+            <div class="card-body">
+                <p class="stat-label">Total students</p>
+                <p class="stat-value">{{ total }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <div class="card stat-card stat-green h-100">
+            <div class="card-body">
+                <p class="stat-label">Average age</p>
+                <p class="stat-value">{{ average }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <div class="card stat-card stat-amber h-100">
+            <div class="card-body">
+                <p class="stat-label">Youngest age</p>
+                <p class="stat-value">{{ youngest }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <div class="card stat-card stat-rose h-100">
+            <div class="card-body">
+                <p class="stat-label">Oldest age</p>
+                <p class="stat-value">{{ oldest }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

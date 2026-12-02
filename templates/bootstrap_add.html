@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student | Student Management{% endblock %}
+
+{% block content %}
+<div class="form-layout">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow mb-1">STUDENT RECORDS</p>
+            <h1 class="page-title">Add student</h1>
+        </div>
+    </div>
+
+    <section class="content-card">
+        <form method="POST">
+            <div class="mb-4">
+                <label for="student-name" class="form-label">Student name</label>
+                <input
+                    id="student-name"
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter student name"
+                    required
+                />
+            </div>
+            <div class="mb-4">
+                <label for="student-age" class="form-label">Age</label>
+                <input
+                    id="student-age"
+                    type="number"
+                    name="age"
+                    class="form-control"
+                    placeholder="Enter age"
+                    min="1"
+                    required
+                />
+            </div>
+            <div class="d-flex flex-column flex-sm-row gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Add student
+                </button>
+                <a
+                    href="{{ url_for('bootstrap_students') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

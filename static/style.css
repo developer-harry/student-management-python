@@ -1,0 +1,303 @@
+:root {
+    color-scheme: light;
+    --app-bg: #f7f4ed;
+    --app-ink: #202b3c;
+    --app-muted: #72766f;
+    --app-primary: #344c70;
+    --app-border: #e8e1d5;
+    --app-vermilion: #bd5546;
+    --app-paper: #fffefa;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--app-bg);
+    background-image:
+        radial-gradient(ellipse at 92% 10%, rgb(189 85 70 / 5%), transparent 25rem),
+        repeating-radial-gradient(
+            circle at 100% 0,
+            transparent 0,
+            transparent 1.15rem,
+            rgb(52 76 112 / 3%) 1.2rem,
+            transparent 1.25rem
+        );
+    background-size: auto, 10rem 5rem;
+    background-repeat: no-repeat, repeat-x;
+    color: var(--app-ink);
+    font-family:
+        "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, ui-sans-serif,
+        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-navbar {
+    background: linear-gradient(110deg, #172a46, #304a6b);
+    box-shadow: 0 3px 14px rgb(32 43 60 / 13%);
+}
+
+.app-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    letter-spacing: -0.02em;
+}
+
+.brand-seal {
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 0.3rem;
+    background: var(--app-vermilion);
+    color: #fffaf3;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.brand-japanese {
+    padding-left: 0.65rem;
+    border-left: 1px solid rgb(255 255 255 / 28%);
+    color: rgb(255 255 255 / 72%);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+}
+
+.app-navbar .nav-link {
+    color: rgb(255 255 255 / 78%);
+    transition: color 160ms ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+    color: #fff;
+}
+
+.app-content {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgb(52 76 112 / 13%);
+}
+
+.eyebrow {
+    color: var(--app-vermilion);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.page-title {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.content-card {
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid var(--app-border);
+    border-radius: 0.45rem;
+    background: var(--app-paper);
+    box-shadow: 0 10px 30px rgb(32 43 60 / 5%);
+}
+
+.search-bar {
+    max-width: 42rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-control {
+    min-height: 2.75rem;
+    border-color: #ddd7cc;
+    border-radius: 0.4rem;
+}
+
+.input-group .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group .btn {
+    border-radius: 0;
+}
+
+.input-group .btn:last-child {
+    border-top-right-radius: 0.4rem;
+    border-bottom-right-radius: 0.4rem;
+}
+
+.form-control:focus {
+    border-color: #8092aa;
+    box-shadow: 0 0 0 0.2rem rgb(52 76 112 / 13%);
+}
+
+.form-label {
+    color: #344054;
+    font-weight: 600;
+}
+
+.btn {
+    border-radius: 0.4rem;
+    font-weight: 600;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgb(32 43 60 / 12%);
+}
+
+.btn-primary {
+    border-color: var(--app-primary);
+    background-color: var(--app-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    border-color: #263b58;
+    background-color: #263b58;
+}
+
+.student-table thead th {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom-color: var(--app-border);
+    background: #f5f1e8;
+    color: var(--app-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.student-table tbody td {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-color: #eee9df;
+}
+
+.student-table tbody tr {
+    transition: background-color 150ms ease;
+}
+
+.student-table.table-hover > tbody > tr:hover > * {
+    --bs-table-bg-state: #fbf7f0;
+}
+
+.empty-state {
+    padding: 2.5rem 1rem !important;
+    color: var(--app-muted);
+    text-align: center;
+}
+
+.pagination {
+    gap: 0.25rem;
+}
+
+.pagination .page-link {
+    border-color: var(--app-border);
+    border-radius: 0.4rem;
+    color: var(--app-primary);
+}
+
+.pagination .active .page-link {
+    border-color: var(--app-primary);
+    background: var(--app-primary);
+}
+
+.form-layout {
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.stat-card {
+    border: 1px solid var(--app-border);
+    border-radius: 0.45rem;
+    background: var(--app-paper);
+    box-shadow: 0 10px 30px rgb(32 43 60 / 5%);
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgb(32 43 60 / 10%);
+}
+
+.stat-card .card-body {
+    padding: 1.4rem;
+}
+
+.stat-label {
+    margin-bottom: 0.65rem;
+    color: var(--app-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stat-value {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.stat-primary .stat-value {
+    color: #344c70;
+}
+
+.stat-green .stat-value {
+    color: #55735d;
+}
+
+.stat-amber .stat-value {
+    color: #a77736;
+}
+
+.stat-rose .stat-value {
+    color: var(--app-vermilion);
+}
+
+@media (max-width: 575.98px) {
+    .app-content {
+        padding-top: 1.5rem;
+    }
+
+    .content-card {
+        padding: 1rem;
+    }
+
+    .page-heading > .btn {
+        white-space: nowrap;
+    }
+
+    .brand-japanese {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
