@@ -1,16 +1,58 @@
 # Flask မှ လိုအပ်တဲ့အရာတွေကို ယူသုံးမယ်။
 from flask import Flask, jsonify, render_template, request, redirect, url_for
+import hmac
+import os
 
 # ဒေတာတွေသိမ်းဖို့ SQLite ကို သုံးမယ်။
 import sqlite3
 
 # Flask app ကို ဖန်တီးမယ်။
 app = Flask(__name__)
+app.config["STUDENT_API_KEY"] = os.environ.get("STUDENT_API_KEY")
+app.config["APP_ENV"] = os.environ.get("APP_ENV", "development")
+DATABASE_PATH = os.path.abspath(
+    os.environ.get("DATABASE_PATH", "students.db")
+)
+
+
+# အချက်အလက်ပြောင်းမယ့် တောင်းဆိုမှုတိုင်းမှာ API key စစ်မယ်။
+@app.before_request
+def protect_student_changes():
+    if request.method not in {"POST", "PUT", "PATCH", "DELETE"}:
+        return None
+
+    api_key = app.config["STUDENT_API_KEY"]
+    if not api_key:
+        if app.config["APP_ENV"] == "production":
+            return jsonify({"error": "Write access is not configured"}), 503
+        return None
+
+    supplied_key = request.headers.get("X-API-Key", "")
+    authorization = request.authorization
+    valid_api_key = hmac.compare_digest(supplied_key, api_key)
+    valid_admin_login = (
+        authorization is not None
+        and authorization.username == "admin"
+        and hmac.compare_digest(authorization.password or "", api_key)
+    )
+
+    if valid_api_key or valid_admin_login:
+        return None
+
+    if request.path.startswith("/api/"):
+        return jsonify({"error": "A valid API key is required"}), 401
+
+    return (
+        "Sign in with the admin username and API key to make changes.",
+        401,
+        {"WWW-Authenticate": 'Basic realm="Student Management"'},
+    )
 
 
 # ဒေတာဘေ့စ်ကို ချိတ်ဆက်မယ်။
 def connect_db():
-    conn = sqlite3.connect("students.db")
+    os.makedirs(os.path.dirname(DATABASE_PATH), exist_ok=True)
+    conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -296,4 +338,8 @@ def api_student(student_id):
 
 # ဒီဖိုင်ကို run လုပ်ရင် ဝဘ်ဆိုက်စမယ်။
 if __name__ == "__main__":
-    app.run(debug=True, port=8081)
+    app.run(
+        host="0.0.0.0",
+        debug=app.config["APP_ENV"] != "production",
+        port=int(os.environ.get("PORT", "8081")),
+    )
